@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parent
 
 SKIP_DIRS = {
     ".venv",
+    "release",
+    "build_cache",
+    "dist_rel",
+    "build_rel",
     "venv",
     "ollama_models",
     "logs",
