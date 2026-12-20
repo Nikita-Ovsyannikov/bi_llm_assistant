@@ -1,0 +1,88 @@
+[project]
+name = "bi-llm-assistant"
+version = "0.1.0"
+description = "Offline BI-ассистент производственного цеха на базе локальной LLM (Ollama)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+exclude = [
+    ".venv",
+    "venv",
+    "ollama_models",
+    "logs",
+    "build",
+    "dist",
+    "assets",
+    "__pycache__",
+    ".pytest_cache",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "C4", "RUF"]
+ignore = [
+    "E402",
+    "E501",
+    "B905",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = [
+    "config",
+    "schemas",
+    "core.pre_parser",
+    "core.llm_parser",
+    "core.analytics",
+    "core.visuals",
+    "core.llm_reporter",
+]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[tool.vulture]
+min_confidence = 80
+paths = [
+    "config.py",
+    "schemas.py",
+    "core",
+    "app.py",
+    "launcher.py",
+    "ci_style_guard.py",
+    "check.py",
+]
+exclude = [
+    ".venv/*",
+    "ollama_models/*",
+    "logs/*",
+    "build/*",
+    "dist/*",
+]
+ignore_names = [
+    "generate_validated_report",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "contract: проверки живой БД, схем и оффлайн-контракта",
+    "math: проверка расчётных инвариантов и формул Блока 2",
+    "slow: интеграционные и LLM-тесты",
+]
